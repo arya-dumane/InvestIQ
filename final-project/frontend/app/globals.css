@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --blue:#224c87;
+  --blue-dk:#1a3a6b;
+  --blue-lt:#2d60a8;
+  --red:#da3832;
+  --grey:#919090;
+  --pale:#eef2fa;
+  --dark:#1a1e2e;
+}
+
+html { scroll-behavior:smooth; }
+body { font-family:'Montserrat',Arial,Verdana,sans-serif; background:#f0f4f9; color:#1a1e2e; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,h4,h5,h6 { font-family:'Montserrat',Arial,Verdana,sans-serif; }
+
+::-webkit-scrollbar { width:5px; }
+::-webkit-scrollbar-track { background:#f0f4f9; }
+::-webkit-scrollbar-thumb { background:#c2ccd8; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#224c87; }
+
+input[type="range"] {
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:6px; border-radius:3px;
+  background:#dde4f0; outline:none; cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:20px; height:20px;
+  border-radius:50%; background:#224c87; cursor:pointer;
+  border:3px solid white; box-shadow:0 2px 8px rgba(34,76,135,0.35);
+  transition:transform 0.15s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.2); }
+input[type="range"]::-moz-range-thumb {
+  width:20px; height:20px; border-radius:50%;
+  background:#224c87; border:3px solid white; cursor:pointer;
+}
+
+select {
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23224c87' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+  -webkit-appearance:none; appearance:none; padding-right:36px !important;
+}
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+@keyframes countIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+@keyframes slideRight { from{width:0%} to{width:var(--target-w)} }
+@keyframes spin { to{transform:rotate(360deg)} }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.6} }
+@keyframes floatIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.fade-up { animation:fadeUp 0.45s ease forwards; }
+.count-in { animation:countIn 0.3s ease forwards; }
